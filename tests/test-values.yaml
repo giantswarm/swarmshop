@@ -1,0 +1,7 @@
+# Values for the ATS chart test on kind: branch builds push no image, so the
+# smoke installs the chart's objects without starting a pod. ATS's bundled
+# CRDs include Gateway API, so the HTTPRoute is installed too.
+replicas: 0
+route:
+  hostnames:
+    - swarmshop.ats.example.com

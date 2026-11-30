@@ -7,6 +7,28 @@
 #
 image:
   name: "giantswarm/swarmshop"
+  # -- Image tag. Defaults to the chart's appVersion, which the release stamps.
   tag: ""
+  pullPolicy: IfNotPresent  # @schema enum: [Always, IfNotPresent, Never]
 registry:
   domain: gsoci.azurecr.io
+
+# -- Number of nginx replicas.
+replicas: 1  # @schema minimum: 0
+
+# -- Gateway API route to the shop. TLS is terminated at the Gateway. Rendered
+# only where the cluster serves the HTTPRoute API; there, `hostnames` is
+# required (the installation sets it).
+route:
+  enabled: true
+  parentRefs:
+    - name: giantswarm-default
+      namespace: envoy-gateway-system
+  hostnames: []  # @schema type: array; item: string
+
+resources:  # @schema additionalProperties: true
+  requests:
+    cpu: 10m
+    memory: 16Mi
+  limits:
+    memory: 64Mi
