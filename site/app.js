@@ -24,10 +24,10 @@
 
   function renderProducts() {
     $("product-grid").innerHTML = window.PRODUCTS.map((p) => `
-      <article class="card">
+      <article class="card" data-product="${p.id}">
         <div class="card-art">${p.art}</div>
         <div class="card-body">
-          <h3>${p.name}</h3>
+          <h3><a class="card-link" href="#/product/${p.id}">${p.name}</a></h3>
           <p>${p.description}</p>
           <div class="card-foot">
             <span class="price">${money.format(p.price)}</span>
@@ -35,6 +35,32 @@
           </div>
         </div>
       </article>`).join("");
+  }
+
+  function renderDetail(p) {
+    $("detail-body").innerHTML = `
+      <a class="back" href="#products">&larr; All products</a>
+      <div class="detail-grid">
+        <div class="card-art detail-art">${p.art}</div>
+        <div class="detail-info">
+          <p class="kicker">Giant Swarm swag</p>
+          <h2>${p.name}</h2>
+          <p class="price">${money.format(p.price)}</p>
+          <p>${p.description}</p>
+          <p class="detail-meta">Item no. ${p.id} · Demo item: nothing is charged, nothing is shipped.</p>
+          <button class="btn btn-primary" data-add="${p.id}">Add to cart</button>
+        </div>
+      </div>`;
+  }
+
+  function route() {
+    const m = location.hash.match(/^#\/product\/([\w-]+)$/);
+    const p = m && Object.hasOwn(byId, m[1]) ? byId[m[1]] : null;
+    if (p) renderDetail(p);
+    $("detail").hidden = !p;
+    $("products").hidden = !!p;
+    document.title = p ? `${p.name} · SwarmShop` : "SwarmShop";
+    if (p) window.scrollTo(0, 0);
   }
 
   function renderCart() {
@@ -83,6 +109,8 @@
   }
 
   document.addEventListener("click", (e) => {
+    const card = e.target.closest("[data-product]");
+    if (card && !e.target.closest("button, a")) location.hash = `#/product/${card.dataset.product}`;
     const t = e.target.closest("button");
     if (!t) return;
     if (t.dataset.add) { change(t.dataset.add, 1); toast(`${byId[t.dataset.add].name} added to cart`); }
@@ -107,6 +135,8 @@
     .then((v) => { if (v && v.version) $("version").textContent = `version ${v.version.split("+")[0]}`; })
     .catch(() => {});
 
+  window.addEventListener("hashchange", route);
   renderProducts();
   renderCart();
+  route();
 })();
