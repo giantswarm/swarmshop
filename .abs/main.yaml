@@ -1,0 +1,5 @@
+replace-chart-version-with-git: true
+generate-metadata: true
+chart-dir: ./helm/swarmshop
+destination: ./build
+helm-template-extra-values: ./helm/swarmshop/ci/ci-values.yaml
