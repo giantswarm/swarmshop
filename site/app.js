@@ -104,7 +104,7 @@
   // version.json is written by the Helm chart, so the footer shows what is rolled out.
   fetch("version.json", { cache: "no-store" })
     .then((r) => (r.ok ? r.json() : null))
-    .then((v) => { if (v && v.version) $("version").textContent = `version ${v.version}`; })
+    .then((v) => { if (v && v.version) $("version").textContent = `version ${v.version.split("+")[0]}`; })
     .catch(() => {});
 
   renderProducts();
