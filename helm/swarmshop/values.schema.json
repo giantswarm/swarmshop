@@ -128,7 +128,7 @@
         },
         "route": {
             "type": "object",
-            "description": "Gateway API route to the shop. TLS is terminated at the Gateway. Rendered only where the cluster serves the HTTPRoute API.",
+            "description": "Gateway API route to the shop. TLS is terminated at the Gateway. Rendered only where the cluster serves the HTTPRoute API; there, `hostnames` is required (the installation sets it).",
             "additionalProperties": false,
             "properties": {
                 "enabled": {

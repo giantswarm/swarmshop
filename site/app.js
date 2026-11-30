@@ -11,7 +11,8 @@
   function load() {
     try {
       const raw = JSON.parse(localStorage.getItem(CART_KEY) || "{}");
-      return Object.fromEntries(Object.entries(raw).filter(([id, q]) => byId[id] && q > 0));
+      return Object.fromEntries(Object.entries(raw).filter(
+        ([id, q]) => Object.hasOwn(byId, id) && Number.isInteger(q) && q > 0 && q <= 99));
     } catch (_) {
       return {};
     }

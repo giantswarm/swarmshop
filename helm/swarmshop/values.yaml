@@ -17,14 +17,14 @@ registry:
 replicas: 1  # @schema minimum: 0
 
 # -- Gateway API route to the shop. TLS is terminated at the Gateway. Rendered
-# only where the cluster serves the HTTPRoute API.
+# only where the cluster serves the HTTPRoute API; there, `hostnames` is
+# required (the installation sets it).
 route:
   enabled: true
   parentRefs:
     - name: giantswarm-default
       namespace: envoy-gateway-system
-  hostnames:  # @schema type: array; item: string
-    - swarmshop.example.com
+  hostnames: []  # @schema type: array; item: string
 
 resources:  # @schema additionalProperties: true
   requests:
