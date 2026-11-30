@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SwarmShop</title>
+  <meta name="description" content="Giant Swarm swag. A demo shop: nothing is charged, nothing is shipped.">
+  <link rel="icon" href="logomark.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="#" aria-label="SwarmShop home">
+        <img src="giant-swarm-logo.svg" alt="Giant Swarm" width="160" height="40">
+        <span class="brand-shop">Shop</span>
+      </a>
+      <button class="cart-button" id="cart-open" aria-haspopup="dialog">
+        Cart <span class="badge" id="cart-count">0</span>
+      </button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <p class="kicker">Giant Swarm swag</p>
+      <h1>Look like you run Kubernetes for a living.</h1>
+      <p class="lead">Hoodies, mugs and stickers for people who'd rather ship than babysit clusters.</p>
+      <a class="btn btn-cta" href="#products">Browse the swag</a>
+    </div>
+  </section>
+
+  <main id="products" class="products">
+    <div class="section-head">
+      <p class="kicker">Collection</p>
+      <h2>Fresh from the swarm</h2>
+    </div>
+    <div class="grid" id="product-grid"></div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <p>SwarmShop is a demo. Nothing is charged, nothing is shipped.</p>
+      <p class="version" id="version"></p>
+    </div>
+  </footer>
+
+  <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+  <aside class="drawer" id="cart" role="dialog" aria-modal="true" aria-labelledby="cart-title" hidden>
+    <div class="drawer-head">
+      <h3 id="cart-title">Your cart</h3>
+      <button class="icon-btn" id="cart-close" aria-label="Close cart">&times;</button>
+    </div>
+    <ul class="cart-lines" id="cart-lines"></ul>
+    <div class="drawer-foot">
+      <div class="total"><span>Total</span><strong id="cart-total">€0.00</strong></div>
+      <button class="btn btn-cta btn-block" id="checkout">Checkout</button>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="products.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

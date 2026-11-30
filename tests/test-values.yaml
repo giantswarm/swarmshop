@@ -1,0 +1,3 @@
+# Values for the ATS chart test on kind: branch builds push no image, so the
+# smoke installs the chart's objects without starting a pod.
+replicas: 0

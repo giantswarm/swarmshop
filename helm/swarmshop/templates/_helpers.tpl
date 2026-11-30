@@ -36,3 +36,10 @@ Selector labels
 app.kubernetes.io/name: {{ include "name" . | quote }}
 app.kubernetes.io/instance: {{ .Release.Name | quote }}
 {{- end -}}
+
+{{/*
+version.json, served by the shop so its footer shows the rolled-out release.
+*/}}
+{{- define "versionJson" -}}
+{{ dict "version" .Chart.Version | toJson }}
+{{- end -}}

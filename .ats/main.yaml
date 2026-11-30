@@ -10,5 +10,8 @@
 # (@pytest.mark.functional); the upgrade scenario until a released chart
 # exists to upgrade from -- it needs --upgrade-tests-app-catalog-url or
 # --upgrade-tests-app-file, which a new repository has not got.
+# The shop's image is pushed on release tags only, so the install runs with
+# zero replicas (tests/test-values.yaml).
+app-tests-app-config-file: tests/test-values.yaml
 app-tests-deploy-namespace: default
 skip-steps: [functional, upgrade]

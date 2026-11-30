@@ -65,8 +65,17 @@
                 "name": {
                     "type": "string"
                 },
+                "pullPolicy": {
+                    "type": "string",
+                    "enum": [
+                        "Always",
+                        "IfNotPresent",
+                        "Never"
+                    ]
+                },
                 "tag": {
-                    "type": "string"
+                    "type": "string",
+                    "description": "Image tag. Defaults to the chart's appVersion, which the release stamps."
                 }
             }
         },
@@ -82,6 +91,69 @@
             "properties": {
                 "domain": {
                     "type": "string"
+                }
+            }
+        },
+        "replicas": {
+            "type": "integer",
+            "description": "Number of nginx replicas.",
+            "minimum": 0
+        },
+        "resources": {
+            "type": "object",
+            "additionalProperties": true,
+            "properties": {
+                "limits": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                        "memory": {
+                            "type": "string"
+                        }
+                    }
+                },
+                "requests": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                        "cpu": {
+                            "type": "string"
+                        },
+                        "memory": {
+                            "type": "string"
+                        }
+                    }
+                }
+            }
+        },
+        "route": {
+            "type": "object",
+            "description": "Gateway API route to the shop. TLS is terminated at the Gateway. Rendered only where the cluster serves the HTTPRoute API.",
+            "additionalProperties": false,
+            "properties": {
+                "enabled": {
+                    "type": "boolean"
+                },
+                "hostnames": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "parentRefs": {
+                    "type": "array",
+                    "items": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "properties": {
+                            "name": {
+                                "type": "string"
+                            },
+                            "namespace": {
+                                "type": "string"
+                            }
+                        }
+                    }
                 }
             }
         },
