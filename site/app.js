@@ -23,6 +23,8 @@
   }
 
   function renderProducts() {
+    const n = window.PRODUCTS.length;
+    $("product-count").textContent = `${n} ${n === 1 ? "item" : "items"}`;
     $("product-grid").innerHTML = window.PRODUCTS.map((p) => `
       <article class="card" data-product="${p.id}">
         <div class="card-art">${p.art}</div>
