@@ -144,6 +144,7 @@ h3 { font-size: var(--text-h4); }
 .products { background: var(--color-bg-muted); padding: clamp(2.5rem, 7vw, 5rem) var(--gutter); }
 .section-head, .grid { max-width: var(--content-frame); margin: 0 auto; }
 .section-head { margin-bottom: 2rem; }
+.count { margin-left: .5rem; font-size: var(--text-sm); font-weight: 400; color: var(--color-fg-muted); }
 .grid { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
 .card {
   display: flex; flex-direction: column;
