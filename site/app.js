@@ -50,7 +50,10 @@
           <p class="price">${money.format(p.price)}</p>
           <p>${p.description}</p>
           <p class="detail-meta">Item no. ${p.id} · Demo item: nothing is charged, nothing is shipped.</p>
-          <button class="btn btn-primary" data-add="${p.id}">Add to cart</button>
+          <div class="detail-actions">
+            <button class="btn btn-primary" data-add="${p.id}">Add to cart</button>
+            <button class="btn btn-cta" data-buy="${p.id}">Buy now</button>
+          </div>
         </div>
       </div>`;
   }
@@ -116,6 +119,7 @@
     const t = e.target.closest("button");
     if (!t) return;
     if (t.dataset.add) { change(t.dataset.add, 1); toast(`${byId[t.dataset.add].name} added to cart`); }
+    if (t.dataset.buy) toast(`Order placed: ${byId[t.dataset.buy].name}! (Demo: nothing is charged or shipped.)`);
     if (t.dataset.inc) change(t.dataset.inc, 1);
     if (t.dataset.dec) change(t.dataset.dec, -1);
   });
