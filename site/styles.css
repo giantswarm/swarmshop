@@ -138,6 +138,7 @@ h3 { font-size: var(--text-h4); }
 .btn-primary:hover { background: var(--btn-bg-hover); }
 .btn-cta { background: var(--btn-cta-bg); color: var(--btn-cta-text); }
 .btn-cta:hover { filter: brightness(1.06); }
+.detail-actions { display: flex; flex-wrap: wrap; gap: .75rem; }
 .btn-block { width: 100%; }
 
 /* Products */
