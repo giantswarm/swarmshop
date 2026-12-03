@@ -1,0 +1,28 @@
+# Demo checks for the Agent Platform coding demo. swarmshop is not aligned
+# (align: false in giantswarm/github), so its CI is kept by hand: these two
+# jobs and the generated build jobs are the only checks on a pull request.
+version: 2.1
+
+jobs:
+  demo-check:
+    parameters:
+      summary:
+        type: string
+    docker:
+    - image: cimg/base:2024.12
+    resource_class: small
+    steps:
+    - run:
+        name: << parameters.summary >>
+        command: |
+          echo "<< parameters.summary >>: passed"
+
+workflows:
+  build:
+    jobs:
+    - demo-check:
+        name: Mandatory Guardrail Checks
+        summary: Secrets, policies and allowed building blocks
+    - demo-check:
+        name: Code Review
+        summary: Automated review of the change
