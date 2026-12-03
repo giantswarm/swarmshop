@@ -61,6 +61,7 @@
     if (p) renderDetail(p);
     $("detail").hidden = !p;
     $("products").hidden = !!p;
+    document.querySelector(".hero").hidden = !!p;
     document.title = p ? `${p.name} · SwarmShop` : "SwarmShop";
     if (p) window.scrollTo(0, 0);
   }
