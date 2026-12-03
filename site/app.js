@@ -51,6 +51,7 @@
           <p>${p.description}</p>
           <p class="detail-meta">Item no. ${p.id} · Demo item: nothing is charged, nothing is shipped.</p>
           <button class="btn btn-primary" data-add="${p.id}">Add to cart</button>
+          <button class="btn btn-fast" data-buy="${p.id}">Take my money</button>
         </div>
       </div>`;
   }
@@ -117,6 +118,7 @@
     const t = e.target.closest("button");
     if (!t) return;
     if (t.dataset.add) { change(t.dataset.add, 1); toast(`${byId[t.dataset.add].name} added to cart`); }
+    if (t.dataset.buy) { change(t.dataset.buy, 1); openCart(true); $("checkout").focus(); }
     if (t.dataset.inc) change(t.dataset.inc, 1);
     if (t.dataset.dec) change(t.dataset.dec, -1);
   });
