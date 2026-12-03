@@ -39,6 +39,7 @@
   --color-accent-hover: #005FB8;
   --color-brand-accent: #f65954;    /* coral: kickers, badges, never "click me" */
   --gradient-cta: linear-gradient(111.02deg, #ff7700, #f65954); /* primary CTA only */
+  --color-brand-orange: #ff7700;    /* fast checkout button */
 
   /* Borders */
   --color-border: #e3e6ec;
@@ -50,6 +51,8 @@
   --btn-text: #fff;
   --btn-cta-bg: var(--gradient-cta);
   --btn-cta-text: #fff;
+  --btn-fast-bg: var(--color-brand-orange);
+  --btn-fast-text: #fff;
 
   --radius: 12px;
   --shadow: 0 8px 24px rgba(0, 38, 69, 0.08);
@@ -139,6 +142,8 @@ h3 { font-size: var(--text-h4); }
 .btn-cta { background: var(--btn-cta-bg); color: var(--btn-cta-text); }
 .btn-cta:hover { filter: brightness(1.06); }
 .btn-block { width: 100%; }
+.btn-fast { display: block; width: 100%; margin-top: 1rem; padding: 1.25rem 2rem; font-size: var(--text-h3); background: var(--btn-fast-bg); color: var(--btn-fast-text); }
+.btn-fast:hover { filter: brightness(1.06); }
 
 /* Products */
 .products { background: var(--color-bg-muted); padding: clamp(2.5rem, 7vw, 5rem) var(--gutter); }
