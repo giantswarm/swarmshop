@@ -51,7 +51,7 @@
           <p>${p.description}</p>
           <p class="detail-meta">Item no. ${p.id} · Demo item: nothing is charged, nothing is shipped.</p>
           <button class="btn btn-primary" data-add="${p.id}">Add to cart</button>
-          <button class="btn btn-fast" data-buy="${p.id}">Take my money</button>
+          <button class="btn btn-fast" data-buy="${p.id}">Buy now</button>
         </div>
       </div>`;
   }

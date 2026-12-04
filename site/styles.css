@@ -142,7 +142,7 @@ h3 { font-size: var(--text-h4); }
 .btn-cta { background: var(--btn-cta-bg); color: var(--btn-cta-text); }
 .btn-cta:hover { filter: brightness(1.06); }
 .btn-block { width: 100%; }
-.btn-fast { display: block; width: 100%; margin-top: 1rem; padding: 1.25rem 2rem; font-size: var(--text-h3); background: var(--btn-fast-bg); color: var(--btn-fast-text); }
+.btn-fast { background: var(--btn-fast-bg); color: var(--btn-fast-text); }
 .btn-fast:hover { filter: brightness(1.06); }
 
 /* Products */
