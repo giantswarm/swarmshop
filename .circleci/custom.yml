@@ -9,7 +9,7 @@ jobs:
       summary:
         type: string
     docker:
-    - image: cimg/base:2024.12
+    - image: cimg/base:2026.11
     resource_class: small
     steps:
     - run:
